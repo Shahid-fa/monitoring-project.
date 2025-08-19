@@ -1,0 +1,28 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Containers Dashboard",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "Container CPU Usage",
+        "targets": [
+          {
+            "expr": "rate(container_cpu_usage_seconds_total[5m]) * 100",
+            "legendFormat": "{{container_label_com_docker_swarm_service_name}}"
+          }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Container Memory Usage",
+        "targets": [
+          {
+            "expr": "container_memory_usage_bytes / container_spec_memory_limit_bytes * 100",
+            "legendFormat": "{{container_label_com_docker_swarm_service_name}}"
+          }
+        ]
+      }
+    ]
+  }
+}

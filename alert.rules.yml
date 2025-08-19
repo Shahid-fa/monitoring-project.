@@ -1,0 +1,19 @@
+groups:
+  - name: container_alerts
+    rules:
+      - alert: ContainerCPUHigh
+        expr: rate(container_cpu_usage_seconds_total[5m]) > 0.7
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Container CPU usage above 70%"
+
+      - alert: NodeMemoryHigh
+        expr: node_memory_Active_bytes / node_memory_MemTotal_bytes > 0.5
+        for: 2m
+        labels:
+          severity: warning
+
+        annotations:
+          summary: "Node memory usage above 50%"

@@ -1,0 +1,28 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Nodes Dashboard",
+    "panels": [
+      {
+        "type": "graph",
+        "title": "Node CPU Usage",
+        "targets": [
+          {
+            "expr": "100 - (avg by(instance) (irate(node_cpu_seconds_total{mode='idle'}[5m])) * 100)",
+            "legendFormat": "{{instance}}"
+          }
+        ]
+      },
+      {
+        "type": "graph",
+        "title": "Node Memory Usage",
+        "targets": [
+          {
+            "expr": "node_memory_Active_bytes / node_memory_MemTotal_bytes * 100",
+            "legendFormat": "{{instance}}"
+          }
+        ]
+      }
+    ]
+  }
+}
